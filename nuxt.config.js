@@ -1,3 +1,5 @@
+import mkcert from 'vite-plugin-mkcert'
+
 export default defineNuxtConfig({
   modules: [
     [
@@ -28,7 +30,16 @@ export default defineNuxtConfig({
       shopifyToken: process.env.SHOPIFY_TOKEN,
     },
   },
+  devServer: {
+    ...(process.env.HTTPS === 'true' && {
+      https: {
+        key: './localhost-key.pem',
+        cert: './localhost.pem',
+      },
+    }),
+  },
   vite: {
     optimizeDeps: { exclude: ['fsevents'] },
+    plugins: [mkcert()],
   },
 })

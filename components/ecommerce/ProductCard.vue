@@ -1,9 +1,31 @@
 <script setup>
-const props = defineProps({ productId: String, sectionBgColor: String })
+const props = defineProps({
+  productId: String,
+  sectionBgColor: String,
+  forceUsdPrice: Boolean,
+})
 
 const productId = computed(() => props.productId)
 const product = ref(null)
 const pending = ref(true)
+const formattedPrice = computed(() => {
+  if (!product.value?.price) return null
+
+  if (!props.forceUsdPrice) {
+    return `${product.value.price} ${product.value.priceCurrency}`
+  }
+
+  const price = Number(product.value.price)
+
+  if (Number.isNaN(price)) return null
+
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(price)
+})
 
 watchEffect(async () => {
   try {
@@ -21,7 +43,7 @@ watchEffect(async () => {
   <NuxtLink
     :to="`/products/${product.slug}`"
     v-if="!pending && product"
-    class="group group flex h-full w-full max-w-md transform flex-col overflow-hidden rounded-lg transition-all duration-300"
+    class="group flex h-full w-full max-w-md transform flex-col overflow-hidden rounded-lg transition-all duration-300"
   >
     <div class="aspect-square w-full overflow-hidden">
       <img
@@ -39,12 +61,12 @@ watchEffect(async () => {
         >
           {{ product.title }}
         </h3>
-        <PriceWithCurrency
-          v-if="product.price && product.priceCurrency"
-          :price="String(product.price)"
-          :currency="product.priceCurrency"
+        <span
+          v-if="formattedPrice"
           :class="sectionBgColor === 'dark' ? 'text-white' : 'text-medium'"
-        />
+        >
+          {{ formattedPrice }}
+        </span>
       </div>
     </div>
   </NuxtLink>

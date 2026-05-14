@@ -28,7 +28,8 @@
     "prettier": "^3.3.2",
     "prettier-plugin-tailwindcss": "^0.6.5",
     "shopify-buy": "^2.22.0",
-    "swiper": "^11.1.4"
+    "swiper": "^11.1.4",
+    "vite-plugin-mkcert": "^2.0.0"
   },
   "prettier": {
     "singleQuote": true,

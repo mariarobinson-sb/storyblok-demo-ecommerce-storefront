@@ -797,6 +797,210 @@
       "component_group_name": "level-1"
     },
     {
+      "name": "custom-content",
+      "display_name": "Custom Content",
+      "created_at": "2026-05-13T21:33:58.343Z",
+      "updated_at": "2026-05-13T21:33:58.343Z",
+      "id": 176203523464354,
+      "schema": {
+        "headline": {
+          "type": "text",
+          "pos": 0,
+          "translatable": true
+        },
+        "text": {
+          "type": "richtext",
+          "pos": 1,
+          "customize_toolbar": true,
+          "toolbar": [
+            "bold",
+            "italic",
+            "olist",
+            "list",
+            "link",
+            "ai-complete",
+            "ai-shorten",
+            "ai-extend",
+            "ai-rephrase",
+            "ai-summarize",
+            "ai-simplify",
+            "ai-tone",
+            "ai-emoji",
+            "ai-translate",
+            "ai-tldr",
+            "ai-spelling",
+            "blok",
+            "color",
+            "highlight",
+            "hrule",
+            "image",
+            "quote",
+            "strike",
+            "subscript",
+            "superscript",
+            "underline"
+          ],
+          "translatable": true
+        },
+        "button": {
+          "type": "bloks",
+          "maximum": 1,
+          "restrict_type": "",
+          "restrict_components": true,
+          "component_whitelist": ["button"],
+          "pos": 2,
+          "component_group_whitelist": []
+        },
+        "image": {
+          "type": "asset",
+          "pos": 3,
+          "filetypes": ["images"],
+          "translatable": true
+        },
+        "tab-a6b55e6b-48ef-4dfc-89e6-970b82383748": {
+          "display_name": "Text",
+          "keys": ["headline", "text", "button"],
+          "pos": 4,
+          "type": "tab",
+          "name": "tab-a6b55e6b-48ef-4dfc-89e6-970b82383748"
+        },
+        "tab-04deb8e3-8533-461b-ace6-ddef66bf40dd": {
+          "display_name": "Image",
+          "keys": ["image", "image_layout"],
+          "pos": 5,
+          "type": "tab",
+          "name": "tab-04deb8e3-8533-461b-ace6-ddef66bf40dd"
+        },
+        "tab-13ca152d-db6e-4fe4-9621-3fd4e9391a75": {
+          "display_name": "Style",
+          "keys": ["background_color", "reverse_layout"],
+          "pos": 6,
+          "type": "tab",
+          "name": "tab-13ca152d-db6e-4fe4-9621-3fd4e9391a75"
+        },
+        "reverse_layout": {
+          "type": "boolean",
+          "pos": 7,
+          "default_value": false,
+          "translatable": true
+        },
+        "background_color": {
+          "type": "option",
+          "source": "internal",
+          "datasource_slug": "background-colors",
+          "exclude_empty_option": true,
+          "default_value": "white",
+          "pos": 8
+        },
+        "image_layout": {
+          "type": "option",
+          "options": [
+            {
+              "name": "Proportional",
+              "value": "proportional"
+            },
+            {
+              "name": "Fixed Height",
+              "value": "fixed-height"
+            }
+          ],
+          "exclude_empty_option": true,
+          "default_value": "proportional",
+          "translatable": true
+        },
+        "tags": {
+          "type": "options",
+          "display_name": "Tags",
+          "source": "internal",
+          "options": [
+            {
+              "name": "Kitchen & Bath",
+              "value": "kitchen & bath"
+            },
+            {
+              "name": "Commercial & Hospitality",
+              "value": "commercial & hospitality"
+            },
+            {
+              "name": "Custom Home",
+              "value": "custom home"
+            },
+            {
+              "name": "Restoration",
+              "value": "restoration"
+            },
+            {
+              "name": "Outdoors",
+              "value": "outdoors"
+            }
+          ],
+          "pos": 9
+        }
+      },
+      "image": "//a.storyblok.com/f/172000/x/fb5b1759f3/image-text-section-preview.png",
+      "preview_field": "headline",
+      "is_root": true,
+      "preview_tmpl": "<div>{{it.headline}}</div>\n{{@image(it.image.filename)/}} ",
+      "is_nestable": true,
+      "all_presets": [],
+      "preset_id": null,
+      "real_name": "Custom Content",
+      "component_group_uuid": "25bd5845-06f6-4a5f-bb46-4682b1f00f22",
+      "color": "#00b3b0",
+      "icon": null,
+      "component_group_name": "level-1"
+    },
+    {
+      "name": "customized-section",
+      "display_name": "Customized Section",
+      "created_at": "2026-05-13T21:34:08.902Z",
+      "updated_at": "2026-05-13T21:59:45.088Z",
+      "id": 176203566714019,
+      "schema": {
+        "tags": {
+          "type": "options",
+          "display_name": "Tags",
+          "source": "internal",
+          "datasource_slug": "custom-fabricator-categories",
+          "options": [
+            {
+              "name": "Kitchen & Bath",
+              "value": "kitchen & bath"
+            },
+            {
+              "name": "Commercial & Hospitality",
+              "value": "commercial & hospitality"
+            },
+            {
+              "name": "Custom Home",
+              "value": "custom home"
+            },
+            {
+              "name": "Restoration",
+              "value": "restoration"
+            },
+            {
+              "name": "Outdoors",
+              "value": "outdoors"
+            }
+          ],
+          "pos": 0
+        }
+      },
+      "image": "//a.storyblok.com/f/192354/x/c770855a97/personalized-section-preview.png",
+      "preview_field": null,
+      "is_root": false,
+      "preview_tmpl": "{{@if(it.tags.length)}}\nPreviewing <strong>{{it.tags.length}}</strong> selected tags\n{{#else}}\n<strong>No</strong> tags selected\n{{/if}}",
+      "is_nestable": true,
+      "all_presets": [],
+      "preset_id": null,
+      "real_name": "Customized Section",
+      "component_group_uuid": "25bd5845-06f6-4a5f-bb46-4682b1f00f22",
+      "color": "#00b3b0",
+      "icon": null,
+      "component_group_name": "level-1"
+    },
+    {
       "name": "default-page",
       "display_name": "Default Page",
       "created_at": "2023-11-01T09:46:08.304Z",
@@ -2140,12 +2344,13 @@
     {
       "name": "product-page-default",
       "display_name": "Product Page Default",
-      "created_at": "2023-11-01T09:46:08.117Z",
-      "updated_at": "2023-11-01T09:46:08.117Z",
-      "id": 4816589,
+      "created_at": "2026-05-13T16:55:08.651Z",
+      "updated_at": "2026-05-13T22:24:32.326Z",
+      "id": 176134998641215,
       "schema": {
         "headline": {
-          "type": "text"
+          "type": "text",
+          "pos": 1
         },
         "description": {
           "type": "richtext",
@@ -2158,8 +2363,61 @@
             "undo",
             "redo",
             "italic",
-            "link"
-          ]
+            "link",
+            "ai-complete",
+            "ai-shorten",
+            "ai-extend",
+            "ai-rephrase",
+            "ai-summarize",
+            "ai-simplify",
+            "ai-tone",
+            "ai-emoji",
+            "ai-translate",
+            "ai-tldr",
+            "blok",
+            "ai-spelling",
+            "list",
+            "color",
+            "highlight",
+            "hrule",
+            "image",
+            "anchor",
+            "olist",
+            "strike",
+            "quote",
+            "underline"
+          ],
+          "pos": 2
+        },
+        "bloks_above": {
+          "type": "bloks",
+          "display_name": "Blocks Above",
+          "restrict_type": "",
+          "restrict_components": false,
+          "component_whitelist": [],
+          "component_group_whitelist": [],
+          "key": "bloks_above",
+          "pos": 0
+        },
+        "bloks_below": {
+          "type": "bloks",
+          "display_name": "Blocks Below",
+          "restrict_type": "",
+          "restrict_components": false,
+          "component_whitelist": [],
+          "component_group_whitelist": [],
+          "key": "bloks_below",
+          "pos": 3
+        },
+        "background_color": {
+          "type": "option",
+          "display_name": "Background Color",
+          "use_uuid": true,
+          "source": "internal",
+          "datasource_slug": "ecommerce-background-colors",
+          "exclude_empty_option": true,
+          "default_value": "dark",
+          "pos": 4
         }
       },
       "image": null,
